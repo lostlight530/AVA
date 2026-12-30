@@ -1,0 +1,149 @@
+# AVA - AI-native Visual Analytics
+
+> AVA is an AntV TypeScript framework for loading data, answering natural-language questions, and generating visualizations through an SDK, CLI, or Agent Skill.
+
+This documentation covers AVA 4.0. Install `@antv/ava@4` with Node.js 22.13.0 or later. Use `@antv/ava` in Node.js and `@antv/ava/browser` in browsers.
+
+The core workflow is `source()` → `analyze()` → `visualize()`. `source()` replaces the current dataset and returns no value; use `schema()` to inspect it and `profile()` for statistics. Use `suggest()` to discover questions, `translate()` and `query()` to control query execution, or `recommend()` and `viz()` to control chart generation. Always await `dispose()` when finished.
+
+DuckDB is the default Node.js engine. JavaScript supports browsers and Node.js; Python, Supabase, ClickHouse, and Snowflake provide additional Node.js execution options. Follow the linked guides for source support, configuration, and complete API signatures.
+
+## Get started
+
+- [Introduction](https://ava.antv.vision/documentation/): Core workflow and ways to use AVA.
+- [Installation and quickstart](https://ava.antv.vision/documentation/quickstart/): Install AVA 4.0, configure a model, and run a complete Node.js example.
+- [Agent Skill](https://ava.antv.vision/documentation/agent-skill/): Install AVA's agent skill and analyze data with an AI coding agent.
+- [Command-line interface](https://ava.antv.vision/documentation/reference/cli/): Inspect datasets, run queries, and render charts using persistent local sessions.
+
+## Data sources
+
+- [Data source overview](https://ava.antv.vision/documentation/data/sources/): Browse the catalog and learn how to configure one or more sources.
+
+- [Files and inline data](https://ava.antv.vision/documentation/data/files/): File readers and inline data options.
+- [CSV](https://ava.antv.vision/documentation/data/files/#csv): Comma-separated tabular text (`csv` and `csv-file`).
+- [JSON](https://ava.antv.vision/documentation/data/files/#json): Structured data exchange format (`json` and `json-file`).
+- [Parquet](https://ava.antv.vision/documentation/data/files/#parquet): Columnar file format for analytics (`parquet`).
+- [Excel](https://ava.antv.vision/documentation/data/files/#excel): Spreadsheet workbooks (`excel`).
+- [Text](https://ava.antv.vision/documentation/data/files/#text): Unstructured plain text (`text`).
+
+- [Databases](https://ava.antv.vision/documentation/data/databases/): Connection parameters and examples.
+- [SQLite](https://ava.antv.vision/documentation/data/databases/#sqlite): Embedded relational database (`sqlite`).
+- [MySQL](https://ava.antv.vision/documentation/data/databases/#mysql): General-purpose relational database (`mysql`).
+- [seekdb](https://ava.antv.vision/documentation/data/databases/#seekdb): Database for hybrid search (`seekdb`).
+- [PostgreSQL](https://ava.antv.vision/documentation/data/databases/#postgresql): Object-relational database (`postgresql`).
+- [MongoDB](https://ava.antv.vision/documentation/data/databases/#mongodb): Document database (`mongodb`).
+- [SQL Server](https://ava.antv.vision/documentation/data/databases/#sql-server): Microsoft relational database (`sqlserver`).
+- [Supabase](https://ava.antv.vision/documentation/data/databases/#supabase): PostgreSQL-based backend platform (`supabase`).
+- [ClickHouse](https://ava.antv.vision/documentation/data/databases/#clickhouse): Columnar database for real-time analytics (`clickhouse`).
+- [Snowflake](https://ava.antv.vision/documentation/data/databases/#snowflake): Cloud data warehouse (`snowflake`).
+
+- [Lark Base](https://ava.antv.vision/documentation/data/online-services/feishu-bitable/): Collaborative online tables (`feishu-bitable`).
+- [Tencent Docs SmartSheet](https://ava.antv.vision/documentation/data/online-services/tencent-smartsheet/): Collaborative data tables in Tencent Docs (`tencent-smartsheet`).
+- [GitHub](https://ava.antv.vision/documentation/data/online-services/github/): Code hosting and collaboration platform (`github`).
+- [Langfuse Cloud](https://ava.antv.vision/documentation/data/online-services/langfuse/) — Token usage and error rates by model (`langfuse`).
+
+## Analysis and visualization
+
+- [Inspect your data](https://ava.antv.vision/documentation/data/schema/): AVA discovers the structural starting point automatically; optionally compute statistics, then supply business meaning through semantic definitions. No schema needs to be authored for ordinary use.
+- [Define data semantics](https://ava.antv.vision/documentation/data/semantic/): Define business context with models, datasets, fields, relationships, and metrics. Includes a worked sales example and links to the API field reference.
+- [Analyze data](https://ava.antv.vision/documentation/analysis/overview/): Ask questions, get suggestions, and translate or execute queries separately.
+- [Analysis strategies](https://ava.antv.vision/documentation/analysis/strategies/): Choose direct analysis or iterative reasoning.
+- [Analysis methods](https://ava.antv.vision/documentation/analysis/methods/): Find an analysis playbook by business question and browse methods by topic.
+- [Generate visualizations](https://ava.antv.vision/documentation/visualization/overview/): Recommend charts and generate GPT-Vis syntax and HTML.
+
+## Configuration and execution engines
+
+- [Model configuration](https://ava.antv.vision/documentation/configuration/): Configure an OpenAI-compatible provider, AI Gateway, or an AI SDK model.
+- [Browser usage](https://ava.antv.vision/documentation/browser/): Use the browser entry point and JavaScript engine with inline data.
+- [Engine overview](https://ava.antv.vision/documentation/engines/overview/): Compare execution environments, query languages, and supported sources.
+- [DuckDB](https://ava.antv.vision/documentation/engines/duckdb/): Run SQL against inline data, files, and attached databases.
+- [JavaScript](https://ava.antv.vision/documentation/engines/javascript/): Execute JavaScript against an in-memory dataset.
+- [Python](https://ava.antv.vision/documentation/engines/python/): Analyze with pandas using local Python or an application-provided executor.
+- [Remote database engines](https://ava.antv.vision/documentation/engines/remote/): Discover schemas and execute queries in remote databases.
+- [Custom engines](https://ava.antv.vision/documentation/engines/custom/): Implement and register a custom analysis engine.
+
+## API reference
+
+- [AVA API](https://ava.antv.vision/documentation/reference/api/): Constructor options, method signatures, parameters, defaults, return values, and complete semantic fields and merge rules.
+- [Events and lifecycle](https://ava.antv.vision/documentation/reference/events/): Observe source loading, model work, query execution, and cleanup.
+
+## Optional
+
+- [Architecture and source map](https://ava.antv.vision/documentation/reference/architecture/): Map public capabilities to implementation modules.
+- [Benchmarks](https://ava.antv.vision/documentation/reference/benchmarks/): Evaluation results and instructions for reproducing them.
+- [AI](https://ava.antv.vision/ai/): Try browser-based visual analytics.
+- [GitHub repository](https://github.com/antvis/AVA): Source code and contribution information.
+- [Issues](https://github.com/antvis/AVA/issues): Bug reports and feature requests.
+
+## 中文文档
+
+中文首页：https://ava.antv.vision/zh/ 。英文 URL 保持不变，中文文档使用 /zh/documentation/。
+
+- [认识 AVA](https://ava.antv.vision/zh/documentation/): 从一个问题开始，了解 AVA 如何连接数据、执行分析并呈现结果。
+- [Agent Skill](https://ava.antv.vision/zh/documentation/agent-skill/): 让现有 AI Agent 用上 AVA，完成从数据探索到图表交付的完整流程。
+- [安装与快速开始](https://ava.antv.vision/zh/documentation/quickstart/): 安装 AVA，接入第一份数据，跑通分析与图表生成。
+
+## 数据源（中文）
+
+- [数据源总览](https://ava.antv.vision/zh/documentation/data/sources/): 按类别查找数据源，了解如何接入单个或多个数据源。
+
+- [文件与内存数据](https://ava.antv.vision/zh/documentation/data/files/): 文件读取与内联数据选项。
+- [CSV](https://ava.antv.vision/zh/documentation/data/files/#csv): 逗号分隔的表格文本（`csv`、`csv-file`）。
+- [JSON](https://ava.antv.vision/zh/documentation/data/files/#json): 结构化数据交换格式（`json`、`json-file`）。
+- [Parquet](https://ava.antv.vision/zh/documentation/data/files/#parquet): 面向分析的列式文件格式（`parquet`）。
+- [Excel](https://ava.antv.vision/zh/documentation/data/files/#excel): 电子表格工作簿（`excel`）。
+- [文本](https://ava.antv.vision/zh/documentation/data/files/#text): 非结构化纯文本（`text`）。
+
+- [数据库](https://ava.antv.vision/zh/documentation/data/databases/): 连接参数和示例。
+- [SQLite](https://ava.antv.vision/zh/documentation/data/databases/#sqlite): 嵌入式关系数据库（`sqlite`）。
+- [MySQL](https://ava.antv.vision/zh/documentation/data/databases/#mysql): 通用关系数据库（`mysql`）。
+- [seekdb](https://ava.antv.vision/zh/documentation/data/databases/#seekdb): 面向混合检索的数据库（`seekdb`）。
+- [PostgreSQL](https://ava.antv.vision/zh/documentation/data/databases/#postgresql): 对象关系数据库（`postgresql`）。
+- [MongoDB](https://ava.antv.vision/zh/documentation/data/databases/#mongodb): 文档数据库（`mongodb`）。
+- [SQL Server](https://ava.antv.vision/zh/documentation/data/databases/#sql-server): 微软的关系数据库（`sqlserver`）。
+- [Supabase](https://ava.antv.vision/zh/documentation/data/databases/#supabase): 基于 PostgreSQL 的后端平台（`supabase`）。
+- [ClickHouse](https://ava.antv.vision/zh/documentation/data/databases/#clickhouse): 面向实时分析的列式数据库（`clickhouse`）。
+- [Snowflake](https://ava.antv.vision/zh/documentation/data/databases/#snowflake): 云数据仓库（`snowflake`）。
+
+- [飞书多维表格](https://ava.antv.vision/zh/documentation/data/online-services/feishu-bitable/): 支持协作的在线数据表（`feishu-bitable`）。
+- [腾讯文档智能表格](https://ava.antv.vision/zh/documentation/data/online-services/tencent-smartsheet/): 腾讯文档中的协作数据表（`tencent-smartsheet`）。
+- [GitHub](https://ava.antv.vision/zh/documentation/data/online-services/github/): 代码托管与协作平台（`github`）。
+- [Langfuse Cloud](https://ava.antv.vision/zh/documentation/data/online-services/langfuse/) — 模型调用的 Token 用量与错误率（`langfuse`）。
+
+## 分析与参考（中文）
+
+- [了解你的数据](https://ava.antv.vision/zh/documentation/data/schema/): 自动发现表结构，按需查看统计信息，再补充业务背景。
+- [补充业务语义](https://ava.antv.vision/zh/documentation/data/semantic/): 说明业务口径、字段映射与可复用指标，让分析更贴近实际业务。
+- [分析数据](https://ava.antv.vision/zh/documentation/analysis/overview/): 用自然语言提问，获得可检查的查询结果与分析结论。
+- [选择分析策略](https://ava.antv.vision/zh/documentation/analysis/strategies/): 根据问题复杂度，选择直接分析或多步迭代。
+- [分析方法](https://ava.antv.vision/zh/documentation/analysis/methods/): 按业务问题选择分析策略，按主题查阅方法和适用场景。
+- [生成图表](https://ava.antv.vision/zh/documentation/visualization/overview/): 把分析结果或已有数据转换成合适的图表。
+- [连接模型](https://ava.antv.vision/zh/documentation/configuration/): 配置兼容 OpenAI 的服务、AI Gateway 或 AI SDK 模型。
+- [在浏览器中使用](https://ava.antv.vision/zh/documentation/browser/): 通过浏览器入口使用 JavaScript 引擎，避免引入 Node.js 依赖。
+- [选择执行引擎](https://ava.antv.vision/zh/documentation/engines/overview/): 决定数据在哪里加载、查询用什么语言、代码在哪里执行。
+- [DuckDB](https://ava.antv.vision/zh/documentation/engines/duckdb/): 用 SQL 分析内存数据、文件及可连接的数据库。
+- [Python](https://ava.antv.vision/zh/documentation/engines/python/): 通过本地 Python 或自定义执行器，使用 pandas 分析数据。
+- [远程数据库引擎](https://ava.antv.vision/zh/documentation/engines/remote/): 在远程数据库中发现表结构、执行查询。
+- [JavaScript](https://ava.antv.vision/zh/documentation/engines/javascript/): 在 Node.js 或浏览器中，对内存数据执行 JavaScript 分析。
+- [扩展执行引擎](https://ava.antv.vision/zh/documentation/engines/custom/): 实现引擎接口，把自己的数据与执行环境接入 AVA。
+- [API 参考](https://ava.antv.vision/zh/documentation/reference/api/): 查询构造参数、方法签名、默认值与返回结构。
+- [事件与生命周期](https://ava.antv.vision/zh/documentation/reference/events/): 观察数据加载、模型调用、查询执行与资源清理。
+- [命令行工具](https://ava.antv.vision/zh/documentation/reference/cli/): 在终端中加载数据、查询分析、生成图表，并复用本地会话。
+- [评测结果](https://ava.antv.vision/zh/documentation/reference/benchmarks/): 了解数据上下文与分析策略的评测方法、结果及复现方式。
+- [架构与源码导航](https://ava.antv.vision/zh/documentation/reference/architecture/): 从公开 API 出发，找到对应的实现与扩展位置。
+
+
+## Blog
+
+- [AVA Blog](https://ava.antv.vision/blog/): Practical guides, engineering ideas, and product updates.
+- [AVA 中文 Blog](https://ava.antv.vision/zh/blog/): 应用实践、技术思考与产品进展。
+- [实测 AVA Skill 对三大旗舰模型的数据分析提升](https://ava.antv.vision/zh/blog/ava-skill-evaluation/): 三个模型、六个公开数据集的 18 组同题盲评。
+- [Testing Three Flagship Models with AVA Skill for Data Analysis](https://ava.antv.vision/blog/ava-skill-evaluation/): Results from 18 blind comparisons across three models and six public datasets.
+- [AVA Rubric 1.0](https://ava.antv.vision/zh/blog/ava-rubric-1.0/): 数据分析报告质量评估标准，五个维度各占 20%。
+- [AVA Rubric 1.0](https://ava.antv.vision/blog/ava-rubric-1.0/): Five equally weighted dimensions for assessing data analysis reports.
+- [数据分析方法体系](https://ava.antv.vision/zh/blog/data-analysis-methods/): 梳理数据分析的四个阶段和 20 类方法，用销售额下降的例子说明怎样搭配不同方法。
+- [A Framework for Data Analysis Methods](https://ava.antv.vision/blog/data-analysis-methods/): Choose methods and evidence for exploring, explaining, forecasting, and making decisions.
+- [用 AVA 构建 Mini Data Agent](https://ava.antv.vision/zh/blog/mini-data-agent/): 第一篇中文实践教程，从销售数据出发，搭建支持分析、追问与图表生成的数据助手。
+- [Build a Mini Data Agent with AVA](https://ava.antv.vision/blog/mini-data-agent/): Build a data assistant with AVA and the AI SDK, including business semantics, analysis tools, charts, and follow-up questions.
+- [AVA 4.0 发布](https://ava.antv.vision/zh/blog/ava-4-release/): 面向 AI Agent 的数据分析与可视化框架，介绍统一数据上下文、多源接入、分析执行与图表生成。
+- [AVA 4.0 Release](https://ava.antv.vision/blog/ava-4-release/): Data context, heterogeneous sources, visualization, verifiable analysis, and integration options for AI agents.
